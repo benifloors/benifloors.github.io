@@ -24,7 +24,7 @@ a{color:inherit}
 .wrap{max-width:880px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
 /* header */
 .hdr{background:var(--walnut);color:var(--cream);padding-top:env(safe-area-inset-top,0px);position:relative}
-.hdr::after{content:"";position:absolute;inset:auto 0 0 0;height:2px;background:linear-gradient(90deg,transparent,var(--oak) 30%,var(--oak) 70%,transparent)}
+
 .hdr-in{display:flex;align-items:center;justify-content:center;gap:12px;padding-block:14px 13px}
 .mark{display:block;width:42px;height:42px;flex:none;padding:3px;background:#fbf4e6;border-radius:10px;border:1px solid rgba(200,145,63,.7)}
 .mark img{display:block;width:100%;height:100%;object-fit:cover;border-radius:6px}
@@ -32,67 +32,53 @@ a{color:inherit}
 .bn{font-family:var(--display);font-weight:900;font-size:28px;letter-spacing:.01em}
 .bs{font-size:11.5px;letter-spacing:.3em;color:#d9b985;margin-top:4px;padding-inline-start:2px}
 /* main */
-main{padding-block:18px 36px;display:flex;flex-direction:column;gap:20px}
+main{padding-block:20px 40px;display:flex;flex-direction:column;gap:20px}
+.home main{padding-block:28px 40px}
 .back{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--walnut2);text-decoration:none;font-weight:600;font-size:15px}
 .hero{display:flex;flex-direction:column;gap:10px}
 .eyebrow{display:flex;align-items:center;gap:12px;color:var(--oak-d);font-weight:700;font-size:13px;letter-spacing:.18em}
 .eyebrow::after{content:"";height:1px;width:56px;background:var(--oak);opacity:.7}
-h1{margin:0;font-family:var(--display);font-weight:900;font-size:clamp(32px,8.4vw,46px);line-height:1.12;text-wrap:balance;color:var(--walnut)}
+h1{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(30px,8vw,42px);line-height:1.12;text-wrap:balance;color:var(--walnut)}
 .lead{margin:0;color:var(--muted);font-size:17px}
 .price{margin:2px 0 0;display:inline-flex;align-self:flex-start;align-items:baseline;gap:8px;padding:6px 16px;border-radius:999px;background:var(--walnut);color:var(--cream);font-family:var(--display);font-weight:700;font-size:20px}
+/* hero full */
+.hero-full{position:relative;isolation:isolate;display:flex;align-items:flex-end;min-height:clamp(440px,78vh,660px);min-height:clamp(440px,78svh,660px);color:#fff;overflow:hidden;background:var(--walnut2)}
+.hero-full>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 78%;z-index:-2}
+.hero-full::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(18,12,8,.82) 0%,rgba(18,12,8,.5) 32%,rgba(18,12,8,.12) 62%,rgba(18,12,8,.18) 100%)}
+.hf-in{width:100%;display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding-block:0 34px;padding-top:calc(24px + env(safe-area-inset-top,0px))}
+.hf-in .mark{margin-bottom:4px}
+.hero-full h1{margin:0;color:#fff;font-size:clamp(40px,12vw,64px);line-height:1.05;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.hero-full p{margin:0;font-size:clamp(17px,4.6vw,21px);line-height:1.4;color:#f6ead3;text-shadow:0 1px 10px rgba(0,0,0,.45);max-width:22em}
+.cta{margin-top:8px;appearance:none;font:inherit;font-weight:700;font-size:16px;color:var(--walnut);background:#e7c58a;border:0;border-radius:999px;padding:13px 28px;min-height:48px;cursor:pointer;box-shadow:0 6px 18px -6px rgba(0,0,0,.5)}
+.cta:focus-visible{outline:3px solid #fff;outline-offset:3px}
 /* tiles */
-.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.tile{position:relative;display:block;aspect-ratio:1/1.12;border-radius:18px;overflow:hidden;background:var(--walnut2);color:var(--cream);text-decoration:none;isolation:isolate;
-  box-shadow:0 18px 30px -18px rgba(42,31,23,.65),0 2px 6px rgba(42,31,23,.14)}
-.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .7s ease}
-.tile::before{content:"";position:absolute;inset:8px;border:1px solid rgba(255,244,225,.28);border-radius:11px;z-index:1;pointer-events:none}
-.tile::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(20,13,8,.86) 0%,rgba(20,13,8,.42) 34%,rgba(20,13,8,0) 62%)}
-.tt{position:absolute;inset:auto 0 0 0;z-index:2;display:flex;flex-direction:column;gap:5px;padding:0 18px 18px}
-.tt b{font-family:var(--display);font-weight:900;font-size:clamp(19px,5.4vw,25px);line-height:1.1}
-.tt small{display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.08em;color:#e8cfa3}
-.tt small::before{content:"";width:16px;height:1px;background:currentColor}
+.tiles{display:grid;grid-template-columns:1fr;gap:14px;scroll-margin-top:12px}
+.tile{position:relative;display:block;aspect-ratio:4/3;border-radius:8px;overflow:hidden;background:var(--walnut2);color:#fff;text-decoration:none;isolation:isolate}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .6s ease}
+.tile::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(18,12,8,.78) 0%,rgba(18,12,8,.34) 30%,rgba(18,12,8,0) 55%)}
+.tt{position:absolute;inset:auto 0 0 0;display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:0 18px 16px}
+.tt b{font-family:var(--display);font-weight:700;font-size:clamp(24px,6.6vw,30px);line-height:1.1;text-shadow:0 1px 10px rgba(0,0,0,.45)}
+.tt small{font-size:13px;color:#f0dfbd;text-shadow:0 1px 6px rgba(0,0,0,.5);white-space:nowrap}
 .tile:focus-visible,.back:focus-visible,.gal img:focus-visible{outline:3px solid var(--oak);outline-offset:3px}
-@media (hover:hover){.tile:hover img{transform:scale(1.05)}}
-@media (max-width:599px){.tiles>.tile:last-child:nth-child(odd){grid-column:1/-1;aspect-ratio:16/8.5}}
-@media (min-width:600px){.tiles{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}.tile{aspect-ratio:1/1.12}}
+@media (hover:hover){.tile:hover img{transform:scale(1.03)}}
+@media (min-width:700px){.tiles{grid-template-columns:1fr 1fr;gap:18px}}
 /* gallery */
-.gal{display:flex;flex-direction:column;gap:22px}
-.gal figure{margin:0;padding:10px;background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:0 14px 26px -20px rgba(42,31,23,.55)}
-.gal img{display:block;width:100%;height:auto;border-radius:12px;background:var(--line);cursor:zoom-in}
-.gal figcaption{display:flex;flex-direction:column;gap:2px;padding:14px 8px 8px}
-.gal figcaption b{font-family:var(--display);font-weight:700;font-size:23px;line-height:1.2;color:var(--walnut)}
+.gal{display:flex;flex-direction:column;gap:26px}
+.gal figure{margin:0}
+.gal img{display:block;width:100%;height:auto;border-radius:8px;background:var(--line);cursor:zoom-in}
+.gal figcaption{display:flex;flex-direction:column;gap:2px;padding:12px 2px 0}
+.gal figcaption b{font-family:var(--display);font-weight:700;font-size:22px;line-height:1.2;color:var(--walnut)}
 .gal figcaption span{color:var(--muted);font-size:16px}
 /* footer */
-.ftr{margin-top:auto;background:var(--walnut);color:var(--cream);padding-block:26px calc(86px + env(safe-area-inset-bottom,0px));text-align:center;position:relative}
-.ftr::before{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:linear-gradient(90deg,transparent,var(--oak) 30%,var(--oak) 70%,transparent)}
-.ftr-in{display:flex;flex-direction:column;align-items:center;gap:6px}
-.ftr b{font-family:var(--display);font-weight:900;font-size:24px}
-.ftr .fs{font-size:15px;letter-spacing:.06em;color:#e8cfa3}
-.ftr small{margin-top:10px;font-size:12px;letter-spacing:.08em;color:#a8957b}
-.fwa{margin-top:10px;display:inline-block;padding:9px 20px;border:1px solid rgba(217,185,133,.55);border-radius:999px;color:var(--cream);text-decoration:none;font-weight:600;font-size:15px}
-/* hero banner */
-.hbn{position:relative;border-radius:18px;overflow:hidden;isolation:isolate;min-height:196px;display:flex;align-items:flex-end;box-shadow:0 16px 28px -18px rgba(42,31,23,.6)}
-.hbn img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-.hbn::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(20,13,8,.82) 0%,rgba(20,13,8,.45) 48%,rgba(20,13,8,0) 80%)}
-.hbt{padding:18px 18px 18px;color:var(--cream);display:flex;flex-direction:column;gap:6px}
-.hbt h1{color:var(--cream);font-size:clamp(26px,7.4vw,36px)}
-.hbt p{margin:0;font-size:16px;line-height:1.4;color:#f3e4c4;max-width:30em}
-.hbt .h3{font-size:13px;letter-spacing:.06em;color:#d9b985}
-.note{margin:0;color:var(--oak-d);font-weight:600;font-size:15.5px;padding:8px 14px;background:var(--cream);border:1px solid var(--line);border-radius:12px}
-/* icons */
-.ic{position:absolute;top:12px;inset-inline-start:12px;z-index:2;width:34px;height:34px;border-radius:999px;display:grid;place-items:center;color:#f1dcb0;background:rgba(24,16,10,.42);border:1px solid rgba(255,244,225,.3);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
-.ic svg{width:18px;height:18px}
-/* benefits */
-.ben{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.bc{display:flex;flex-direction:column;gap:3px;padding:14px;background:var(--paper);border:1px solid var(--line);border-radius:14px}
-.bi{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:var(--oak-d);background:var(--cream);border:1px solid var(--line);margin-bottom:6px}
-.bc b{font-family:var(--display);font-weight:700;font-size:17px;color:var(--walnut)}
-.bc small{font-size:13.5px;line-height:1.4;color:var(--muted)}
-@media (min-width:600px){.ben{grid-template-columns:repeat(4,1fr)}}
+.ftr{margin-top:auto;background:var(--walnut);color:#d9c4a0;padding-block:20px calc(84px + env(safe-area-inset-bottom,0px));text-align:center}
+.ftr b{font-family:var(--display);font-weight:700;font-size:18px;letter-spacing:.04em}
 /* floating whatsapp */
 .fab{position:fixed;z-index:30;inset-inline-end:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:54px;height:54px;border-radius:999px;display:grid;place-items:center;background:#1fa855;color:#fff;box-shadow:0 8px 18px -6px rgba(0,0,0,.45);text-decoration:none}
 .fab:focus-visible{outline:3px solid var(--oak);outline-offset:3px}
 html,body{overflow-x:hidden}
+.note{margin:0;color:var(--oak-d);font-weight:600;font-size:15.5px}
+.mark{display:block;width:42px;height:42px;flex:none;padding:3px;background:#fbf4e6;border-radius:10px}
+.mark img{display:block;width:100%;height:100%;object-fit:cover;border-radius:7px}
 #root{display:flex;flex-direction:column;min-height:100vh}
 #root>.page{flex:1}
 /* lightbox */
@@ -210,13 +196,7 @@ function header(){
   mark.innerHTML='<img src="covers/logo.jpg" alt="" width="40" height="40" decoding="async">';
   return h("header",{class:"hdr"},h("div",{class:"wrap hdr-in"},mark,h("div",{class:"brand"},h("div",{class:"bn"},"בני פרקטים"),h("div",{class:"bs"},"קטלוג דגמים"))));
 }
-function footer(){
-  var l=waLink();
-  return h("footer",{class:"ftr"},h("div",{class:"wrap ftr-in"},
-    h("b",null,"בני פרקטים"),h("span",{class:"fs"},"אספקה והתקנה מקצועית"),
-    l?h("a",{class:"fwa",href:l,target:"_blank",rel:"noopener"},"דברו איתנו בוואטסאפ"):null,
-    h("small",null,"למינציה · SPC פולימרי · פרקט עץ · פישבון")));
-}
+function footer(){ return h("footer",{class:"ftr"},h("div",{class:"wrap"},h("b",null,"בני פרקטים"))); }
 function benefits(){
   var items=[["איכות","חומרים איכותיים, שנבחרו בקפידה"],["מגוון","דגמים וגוונים לכל סגנון בית"],["אספקה","הפרקט מגיע אליכם עד הבית"],["התקנה מקצועית","עבודה נקייה ומדויקת עד הפרט האחרון"]];
   var ic=['<path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.4 6.8 19.200l1-5.900L3.500 9.200l5.900-.8z"/>','<rect x="3.500" y="3.500" width="7" height="7" rx="1.500"/><rect x="13.500" y="3.500" width="7" height="7" rx="1.500"/><rect x="3.500" y="13.500" width="7" height="7" rx="1.500"/><rect x="13.500" y="13.500" width="7" height="7" rx="1.500"/>','<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.500" r="1.600"/><circle cx="17" cy="17.500" r="1.600"/>','<path d="M14.500 5.500l4 4M5 19l1-4 9.500-9.500 3 3L9 18z"/>'];
@@ -228,34 +208,39 @@ function benefits(){
 function tile(n){
   var c=count(n);
   return h("a",{class:"tile",href:"#n-"+n.id},
-    h("img",{src:coverSrc(n),alt:"",loading:"lazy",decoding:"async"}),icon(coverKind(n)),
+    h("img",{src:coverSrc(n),alt:n.name,loading:"lazy",decoding:"async"}),
     h("span",{class:"tt"},h("b",null,n.name),h("small",null,c?(c===1?"דגם אחד":c+" דגמים"):"בקרוב")));
 }
+function brandMark(){ var m=h("span",{class:"mark","aria-hidden":"true"}); m.innerHTML='<img src="covers/logo.jpg" alt="" width="40" height="40" decoding="async">'; return m; }
+function goCats(){ var el=document.getElementById("cats"); if(!el) return; try{ el.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"}); }catch(e){ el.scrollIntoView(); } }
 function nodeView(node){
   var parent=node?find(node.id).parent:null, body;
   var back=node? h("a",{class:"back",href:parent?"#n-"+parent.id:"#catalog"},"→ "+(parent?parent.name:"כל הקטגוריות")) : null;
+  var top=null;
   if(!node || node.type==="group"){
     var kids=(node?node.children:state.tree).filter(function(k){return !k.hidden;});
-    body=[back,
-      node? h("div",{class:"hero"},h("div",{class:"eyebrow"},"קטגוריה"),h("h1",null,node.name),
-        node.note? h("p",{class:"note"},node.note):null,
-        h("p",{class:"lead"},"בחרו קטגוריה כדי לראות את הדגמים.")) :
-      h("section",{class:"hbn"},h("img",{src:(state.covers&&state.covers.hero)||"covers/hero.jpg",alt:"",decoding:"async",fetchpriority:"high"}),
-        h("div",{class:"hbt"},h("h1",null,"בני פרקטים"),h("p",{class:"h2"},"בחרו את הפרקט שמתאים לבית שלכם"),h("p",{class:"h3"},"מגוון דגמים, איכות ושירות מקצועי"))),
-      kids.length? h("div",{class:"tiles"},kids.map(tile)) : h("p",{class:"lead"},"הקטלוג בהכנה."),
-      node?null:benefits()];
+    var tiles=kids.length? h("div",{class:"tiles",id:"cats"},kids.map(tile)) : h("p",{class:"lead"},"הקטלוג בהכנה.");
+    if(!node){
+      top=h("section",{class:"hero-full"},
+        h("img",{src:(state.covers&&state.covers.hero)||"covers/hero.jpg",alt:"",decoding:"async",fetchpriority:"high"}),
+        h("div",{class:"hf-in wrap"},brandMark(),h("h1",null,"בני פרקטים"),h("p",null,"בחרו את הפרקט שמתאים לבית שלכם"),
+          h("button",{class:"cta",type:"button",onclick:goCats},"לצפייה בקטלוג")));
+      body=[tiles];
+    } else {
+      body=[back,h("div",{class:"hero"},h("h1",null,node.name),node.note?h("p",{class:"note"},node.note):null),tiles];
+    }
   } else {
     var vis=visImgs(node);
     body=[back,
-      h("div",{class:"hero"},h("div",{class:"eyebrow"},parent?parent.name:"קטלוג"),h("h1",null,node.name),
+      h("div",{class:"hero"},h("h1",null,node.name),
         node.showPrice? h("div",{class:"price"},fmt(node.price)+" ₪ למ״ר"):null,
-        h("p",{class:"lead"},vis.length?(vis.length===1?"דגם אחד":vis.length+" דגמים")+". לחיצה על תמונה מגדילה אותה.":"הדגמים יתווספו בקרוב.")),
+        h("p",{class:"lead"},vis.length?(vis.length===1?"דגם אחד":vis.length+" דגמים")+" · לחיצה על תמונה מגדילה אותה":"הדגמים יתווספו בקרוב.")),
       h("div",{class:"gal"},vis.map(function(im,i){
         var img=h("img",{src:blob(im.id),alt:im.title||node.name,loading:"lazy",tabindex:"0",onclick:function(){lightbox(vis,i);},onkeydown:function(e){if(e.key==="Enter")lightbox(vis,i);}});
         return h("figure",null,img,(im.title||im.desc)? h("figcaption",null,im.title?h("b",null,im.title):null,im.desc?h("span",null,im.desc):null):null);
       }))];
   }
-  return h("div",{class:"page-wrap"},header(),h("main",{class:"wrap page"},body),footer(),waFab());
+  return h("div",{class:"page-wrap"+(node?"":" home")},node?header():null,top,h("main",{class:"wrap page"},body),footer(),waFab());
 }
 
 function route(){
