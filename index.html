@@ -25,6 +25,7 @@ a{color:inherit}
 /* header */
 .hdr{background:var(--walnut);color:var(--cream);padding-top:env(safe-area-inset-top,0px);position:relative}
 
+a.hdr-in{text-decoration:none;color:inherit}
 .hdr-in{display:flex;align-items:center;justify-content:center;gap:12px;padding-block:14px 13px}
 .mark{display:block;width:42px;height:42px;flex:none;padding:3px;background:#fbf4e6;border-radius:10px;border:1px solid rgba(200,145,63,.7)}
 .mark img{display:block;width:100%;height:100%;object-fit:cover;border-radius:6px}
@@ -46,7 +47,8 @@ h1{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(30px,8vw,
 .hero-full>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 78%;z-index:-2}
 .hero-full::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(18,12,8,.82) 0%,rgba(18,12,8,.5) 32%,rgba(18,12,8,.12) 62%,rgba(18,12,8,.18) 100%)}
 .hf-in{width:100%;display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding-block:0 34px;padding-top:calc(24px + env(safe-area-inset-top,0px))}
-.hf-in .mark{margin-bottom:4px}
+.hf-brand{display:flex;align-items:center;gap:14px}
+.hf-brand .mark{margin:0}
 .hero-full h1{margin:0;color:#fff;font-size:clamp(40px,12vw,64px);line-height:1.05;text-shadow:0 2px 18px rgba(0,0,0,.35)}
 .hero-full p{margin:0;font-size:clamp(17px,4.6vw,21px);line-height:1.4;color:#f6ead3;text-shadow:0 1px 10px rgba(0,0,0,.45);max-width:22em}
 .cta{margin-top:8px;appearance:none;font:inherit;font-weight:700;font-size:16px;color:var(--walnut);background:#e7c58a;border:0;border-radius:999px;padding:13px 28px;min-height:48px;cursor:pointer;box-shadow:0 6px 18px -6px rgba(0,0,0,.5)}
@@ -89,11 +91,29 @@ html,body{overflow-x:hidden}
 .lbn{top:50%;margin-top:-24px}.lbn.r{right:max(8px,env(safe-area-inset-right,0px))}.lbn.l{left:max(8px,env(safe-area-inset-left,0px))}
 .lbx{top:max(10px,env(safe-area-inset-top,0px));left:max(10px,env(safe-area-inset-left,0px));font-size:20px}
 @media (prefers-reduced-motion:reduce){.tile img{transition:none}}
+
+/* mobile compact */
+@media (max-width:699px){
+  .wrap{padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px))}
+  .hero-full{min-height:clamp(380px,67svh,570px);min-height:clamp(380px,67vh,570px);min-height:clamp(380px,67svh,570px)}
+  .hf-in{padding-block:0 26px;gap:10px}
+  .hero-full h1{font-size:clamp(34px,10vw,48px)}
+  .hero-full p{font-size:clamp(16px,4.2vw,19px)}
+  .cta{margin-top:4px;padding:11px 24px;min-height:44px;font-size:15px}
+  .tiles{gap:10px}
+  .tile{aspect-ratio:16/9.4;border-radius:7px}
+  .tt{padding:0 14px 12px}
+  .tt b{font-size:clamp(19px,5.2vw,23px)}
+  .tt small{font-size:12px}
+  main{padding-block:14px 28px;gap:14px}
+  .home main{padding-block:14px 28px}
+  .gal{gap:20px}
+}
 </style>
 </head>
 <body>
 <div id="root" dir="rtl" lang="he"></div>
-<script type="application/json" id="state">{"v":4,"baseUrl":"https://benifloors.github.io","message":"היי {שם} 👋\n\nבהמשך לשיחתנו, שולח לך את קטלוג הפרקטים שלנו, שבו תוכל להתרשם ממבחר הדגמים.\n\n{קישור}\n\nאם מצאת דגם שאהבת, שלח לי ונתקדם 😊\n\nBeni Floors","tree":[{"id":"laminate","name":"למינציה","type":"group","hidden":false,"price":0,"showPrice":false,"images":[],"children":[{"id":"republic","name":"ריפאבליק / שבא","type":"gallery","hidden":false,"price":95,"showPrice":false,"images":[{"id":"0f308e20e0ff07836ea8377e924dcebe","title":"","desc":"","hidden":false},{"id":"0925d769d3701581c17f1cc4526eed5e","title":"","desc":"","hidden":false}],"children":[]},{"id":"premium","name":"פרימיום (בלגי)","type":"gallery","hidden":false,"price":0,"showPrice":false,"images":[],"children":[]}]},{"id":"spc","name":"SPC פולימרי","type":"gallery","hidden":false,"price":140,"showPrice":false,"images":[{"id":"995f7e44b0d9022cd1eb1e3393a71ccd","title":"","desc":"","hidden":false}],"children":[]},{"id":"wood","name":"עץ","type":"gallery","hidden":false,"price":290,"showPrice":false,"images":[],"children":[]},{"id":"fishbone","name":"פישבון","type":"group","hidden":false,"price":0,"showPrice":false,"images":[],"children":[{"id":"fish-spc","name":"SPC פולימרי","type":"gallery","hidden":false,"price":360,"showPrice":false,"images":[],"children":[]},{"id":"fish-wood","name":"עץ","type":"gallery","hidden":false,"price":0,"showPrice":false,"images":[],"children":[]}],"note":"פישבון הוא רק צורת הנחה, ולא סוג החומר."}],"covers":{"republic":"covers/republic.jpg","fishbone":"covers/fishbone.jpg","wood":"covers/wood.jpg","hero":"covers/hero.jpg","fish-wood":"covers/fish-wood.jpg","laminate":"covers/laminate.jpg","spc":"covers/spc.jpg","logo":"covers/logo.jpg","premium":"covers/premium.jpg","fish-spc":"covers/fish-spc.jpg"},"wa":"972555629291"}</script>
+<script type="application/json" id="state">{"v":4,"baseUrl":"https://benifloors.github.io","message":"היי {שם} 👋\n\nבהמשך לשיחתנו, שולח לך את קטלוג הפרקטים שלנו, שבו תוכל להתרשם ממבחר הדגמים.\n\n{קישור}\n\nאם מצאת דגם שאהבת, שלח לי ונתקדם 😊\n\nBeni Floors","tree":[{"id":"laminate","name":"למינציה","type":"group","hidden":false,"price":0,"showPrice":false,"images":[],"children":[{"id":"republic","name":"ריפאבליק / שבא","type":"gallery","hidden":false,"price":95,"showPrice":false,"images":[{"id":"0f308e20e0ff07836ea8377e924dcebe","title":"","desc":"","hidden":false},{"id":"0925d769d3701581c17f1cc4526eed5e","title":"","desc":"","hidden":false}],"children":[]},{"id":"premium","name":"פרימיום (בלגי)","type":"gallery","hidden":false,"price":0,"showPrice":false,"images":[],"children":[]}]},{"id":"spc","name":"SPC פולימרי","type":"gallery","hidden":false,"price":140,"showPrice":false,"images":[{"id":"995f7e44b0d9022cd1eb1e3393a71ccd","title":"","desc":"","hidden":false}],"children":[]},{"id":"wood","name":"עץ","type":"gallery","hidden":false,"price":290,"showPrice":false,"images":[],"children":[]},{"id":"fishbone","name":"פישבון","type":"group","hidden":false,"price":0,"showPrice":false,"images":[],"children":[{"id":"fish-spc","name":"SPC פולימרי","type":"gallery","hidden":false,"price":360,"showPrice":false,"images":[],"children":[]},{"id":"fish-wood","name":"עץ","type":"gallery","hidden":false,"price":0,"showPrice":false,"images":[],"children":[]}],"note":"פישבון הוא צורת הנחה, ולא סוג החומר."}],"covers":{"republic":"covers/republic.jpg","fishbone":"covers/fishbone.jpg","wood":"covers/wood.jpg","hero":"covers/hero.jpg","fish-wood":"covers/fish-wood.jpg","laminate":"covers/laminate.jpg","spc":"covers/spc.jpg","logo":"covers/logo.jpg","premium":"covers/premium.jpg","fish-spc":"covers/fish-spc.jpg"},"wa":"972555629291"}</script>
 <script>
 (function(){
 "use strict";
@@ -194,7 +214,8 @@ function waFab(){
 function header(){
   var mark=h("span",{class:"mark","aria-hidden":"true"});
   mark.innerHTML='<img src="covers/logo.jpg" alt="" width="40" height="40" decoding="async">';
-  return h("header",{class:"hdr"},h("div",{class:"wrap hdr-in"},mark,h("div",{class:"brand"},h("div",{class:"bn"},"בני פרקטים"),h("div",{class:"bs"},"קטלוג דגמים"))));
+  var home=function(){ if(location.hash==="#catalog"||location.hash===""){ try{window.scrollTo(0,0);}catch(e){} } };
+  return h("header",{class:"hdr"},h("a",{class:"wrap hdr-in",href:"#catalog","aria-label":"בני פרקטים, למסך הראשי",onclick:home},mark,h("div",{class:"brand"},h("div",{class:"bn"},"בני פרקטים"),h("div",{class:"bs"},"קטלוג דגמים"))));
 }
 function footer(){ return h("footer",{class:"ftr"},h("div",{class:"wrap"},h("b",null,"בני פרקטים"))); }
 function benefits(){
@@ -223,7 +244,7 @@ function nodeView(node){
     if(!node){
       top=h("section",{class:"hero-full"},
         h("img",{src:(state.covers&&state.covers.hero)||"covers/hero.jpg",alt:"",decoding:"async",fetchpriority:"high"}),
-        h("div",{class:"hf-in wrap"},brandMark(),h("h1",null,"בני פרקטים"),h("p",null,"בחרו את הפרקט שמתאים לבית שלכם"),
+        h("div",{class:"hf-in wrap"},h("div",{class:"hf-brand"},brandMark(),h("h1",null,"בני פרקטים")),h("p",null,"בחרו את הפרקט שמתאים לבית שלכם"),
           h("button",{class:"cta",type:"button",onclick:goCats},"לצפייה בקטלוג")));
       body=[tiles];
     } else {
