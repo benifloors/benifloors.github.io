@@ -26,7 +26,8 @@ a{color:inherit}
 .hdr{background:var(--walnut);color:var(--cream);padding-top:env(safe-area-inset-top,0px);position:relative}
 .hdr::after{content:"";position:absolute;inset:auto 0 0 0;height:2px;background:linear-gradient(90deg,transparent,var(--oak) 30%,var(--oak) 70%,transparent)}
 .hdr-in{display:flex;align-items:center;justify-content:center;gap:12px;padding-block:14px 13px}
-.mark{display:block;width:34px;height:34px;flex:none}
+.mark{display:block;width:42px;height:42px;flex:none;padding:3px;background:#fbf4e6;border-radius:10px;border:1px solid rgba(200,145,63,.7)}
+.mark img{display:block;width:100%;height:100%;object-fit:cover;border-radius:6px}
 .brand{display:flex;flex-direction:column;align-items:flex-start;line-height:1.05}
 .bn{font-family:var(--display);font-weight:900;font-size:28px;letter-spacing:.01em}
 .bs{font-size:11.5px;letter-spacing:.3em;color:#d9b985;margin-top:4px;padding-inline-start:2px}
@@ -106,7 +107,7 @@ html,body{overflow-x:hidden}
 </head>
 <body>
 <div id="root" dir="rtl" lang="he"></div>
-<script type="application/json" id="state">{"v":4,"baseUrl":"https://benifloors.github.io","message":"היי {שם} 👋\n\nבהמשך לשיחתנו, שולח לך את קטלוג הפרקטים שלנו, שבו תוכל להתרשם ממבחר הדגמים.\n\n{קישור}\n\nאם מצאת דגם שאהבת, שלח לי ונתקדם 😊\n\nBeni Floors","tree":[{"id":"laminate","name":"למינציה","type":"group","hidden":false,"price":0,"showPrice":false,"images":[],"children":[{"id":"republic","name":"ריפאבליק / שבא","type":"gallery","hidden":false,"price":95,"showPrice":false,"images":[{"id":"0f308e20e0ff07836ea8377e924dcebe","title":"","desc":"","hidden":false},{"id":"0925d769d3701581c17f1cc4526eed5e","title":"","desc":"","hidden":false}],"children":[]},{"id":"premium","name":"פרימיום (בלגי)","type":"gallery","hidden":false,"price":0,"showPrice":false,"images":[],"children":[]}]},{"id":"spc","name":"SPC פולימרי","type":"gallery","hidden":false,"price":140,"showPrice":false,"images":[{"id":"995f7e44b0d9022cd1eb1e3393a71ccd","title":"","desc":"","hidden":false}],"children":[]},{"id":"wood","name":"עץ","type":"gallery","hidden":false,"price":290,"showPrice":false,"images":[],"children":[]},{"id":"fishbone","name":"פישבון","type":"group","hidden":false,"price":0,"showPrice":false,"images":[],"children":[{"id":"fish-spc","name":"SPC פולימרי","type":"gallery","hidden":false,"price":360,"showPrice":false,"images":[],"children":[]},{"id":"fish-wood","name":"עץ","type":"gallery","hidden":false,"price":0,"showPrice":false,"images":[],"children":[]}],"note":"פישבון הוא רק צורת הנחה, ולא סוג החומר."}],"covers":{"republic":"covers/republic.jpg","fishbone":"covers/fishbone.jpg","wood":"covers/wood.jpg","hero":"covers/hero.jpg","fish-wood":"covers/fish-wood.jpg","laminate":"covers/laminate.jpg","spc":"covers/spc.jpg","premium":"covers/premium.jpg","fish-spc":"covers/fish-spc.jpg"},"wa":"972555629291"}</script>
+<script type="application/json" id="state">{"v":4,"baseUrl":"https://benifloors.github.io","message":"היי {שם} 👋\n\nבהמשך לשיחתנו, שולח לך את קטלוג הפרקטים שלנו, שבו תוכל להתרשם ממבחר הדגמים.\n\n{קישור}\n\nאם מצאת דגם שאהבת, שלח לי ונתקדם 😊\n\nBeni Floors","tree":[{"id":"laminate","name":"למינציה","type":"group","hidden":false,"price":0,"showPrice":false,"images":[],"children":[{"id":"republic","name":"ריפאבליק / שבא","type":"gallery","hidden":false,"price":95,"showPrice":false,"images":[{"id":"0f308e20e0ff07836ea8377e924dcebe","title":"","desc":"","hidden":false},{"id":"0925d769d3701581c17f1cc4526eed5e","title":"","desc":"","hidden":false}],"children":[]},{"id":"premium","name":"פרימיום (בלגי)","type":"gallery","hidden":false,"price":0,"showPrice":false,"images":[],"children":[]}]},{"id":"spc","name":"SPC פולימרי","type":"gallery","hidden":false,"price":140,"showPrice":false,"images":[{"id":"995f7e44b0d9022cd1eb1e3393a71ccd","title":"","desc":"","hidden":false}],"children":[]},{"id":"wood","name":"עץ","type":"gallery","hidden":false,"price":290,"showPrice":false,"images":[],"children":[]},{"id":"fishbone","name":"פישבון","type":"group","hidden":false,"price":0,"showPrice":false,"images":[],"children":[{"id":"fish-spc","name":"SPC פולימרי","type":"gallery","hidden":false,"price":360,"showPrice":false,"images":[],"children":[]},{"id":"fish-wood","name":"עץ","type":"gallery","hidden":false,"price":0,"showPrice":false,"images":[],"children":[]}],"note":"פישבון הוא רק צורת הנחה, ולא סוג החומר."}],"covers":{"republic":"covers/republic.jpg","fishbone":"covers/fishbone.jpg","wood":"covers/wood.jpg","hero":"covers/hero.jpg","fish-wood":"covers/fish-wood.jpg","laminate":"covers/laminate.jpg","spc":"covers/spc.jpg","logo":"covers/logo.jpg","premium":"covers/premium.jpg","fish-spc":"covers/fish-spc.jpg"},"wa":"972555629291"}</script>
 <script>
 (function(){
 "use strict";
@@ -206,7 +207,7 @@ function waFab(){
 }
 function header(){
   var mark=h("span",{class:"mark","aria-hidden":"true"});
-  mark.innerHTML='<svg viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="#c8913f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="1.5" y="1.5" width="37" height="37" rx="9" stroke-width="1.6" opacity=".8"/><path d="M9 17 20 8l11 9"/><path d="M9 25l11-9 11 9"/><path d="M9 33l11-9 11 9"/></svg>';
+  mark.innerHTML='<img src="covers/logo.jpg" alt="" width="40" height="40" decoding="async">';
   return h("header",{class:"hdr"},h("div",{class:"wrap hdr-in"},mark,h("div",{class:"brand"},h("div",{class:"bn"},"בני פרקטים"),h("div",{class:"bs"},"קטלוג דגמים"))));
 }
 function footer(){
