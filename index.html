@@ -143,6 +143,15 @@ html,body{overflow-x:hidden}
 .gal.works img{aspect-ratio:4/5;object-fit:cover;border-radius:10px}
 .gal.works figcaption:empty{display:none}
 @media (min-width:700px){.gal.works{grid-template-columns:repeat(3,1fr);gap:14px}}
+
+.tiles.wk{grid-template-columns:1fr 1fr;gap:10px}
+.tiles.wk .tile{grid-column:1/-1}
+.tiles.wk .tile.sm{grid-column:auto;aspect-ratio:1/1}
+.tiles.wk .tile.sm::before{inset:7px}
+.tiles.wk .tile.sm .tt{flex-direction:column-reverse;align-items:flex-start;gap:3px;padding:0 14px 14px}
+.tiles.wk .tile.sm .tt b{font-size:clamp(17px,4.8vw,21px)}
+.tiles.wk .tile.sm .tt small{font-size:11.5px}
+@media (min-width:700px){.tiles.wk{grid-template-columns:repeat(4,1fr);gap:14px}.tiles.wk .tile{grid-column:span 2}.tiles.wk .tile.sm{grid-column:span 1}}
 </style>
 </head>
 <body>
@@ -229,7 +238,7 @@ function coverKind(n){
   if(/עץ/.test(s)) return "wood";
   return "works";
 }
-var BV="1795856608";
+var BV="1795856777";
 function coverSrc(n){ return ((state.covers&&state.covers[n.id])||"covers/cover-"+coverKind(n)+".jpg")+"?v="+BV; }
 var ICONS={
  laminate:'<path d="M4 8h16M4 12h16M4 16h16"/><path d="M9 8v4M15 12v4M7 16v2" opacity=".0"/><rect x="3" y="5" width="18" height="14" rx="2"/>',
@@ -284,9 +293,10 @@ function benefits(){
   }));
 }
 function inWorks(n){ var x=n; while(x){ if(x.id==="works") return true; var f=find(x.id); x=f&&f.parent; } return false; }
+var SMALLW=["w-laminate","w-fish","w-spc","w-wood3"];
 function tile(n){
   var c=count(n), w=inWorks(n);
-  return h("a",{class:"tile",href:"#n-"+n.id},
+  return h("a",{class:"tile"+(SMALLW.indexOf(n.id)>-1?" sm":""),href:"#n-"+n.id},
     h("img",{src:coverSrc(n),alt:n.name,loading:"lazy",decoding:"async"}),
     h("span",{class:"tt"},h("b",null,n.name),h("small",null,c?(w?(c===1?"תמונה אחת":c+" תמונות"):(c===1?"דגם אחד":c+" דגמים")):"בקרוב")));
 }
@@ -298,7 +308,7 @@ function nodeView(node){
   var top=null;
   if(!node || node.type==="group"){
     var kids=(node?node.children:state.tree).filter(function(k){return !k.hidden&&(node||k.id!=="works");});
-    var tiles=kids.length? h("div",{class:"tiles",id:"cats"},kids.map(tile)) : h("p",{class:"lead"},"הקטלוג בהכנה.");
+    var tiles=kids.length? h("div",{class:"tiles"+(node&&node.id==="works"?" wk":""),id:"cats"},kids.map(tile)) : h("p",{class:"lead"},"הקטלוג בהכנה.");
     if(!node){
       top=h("section",{class:"hero-full"},
         h("img",{src:((state.covers&&state.covers.hero)||"covers/hero.jpg")+"?v="+BV,alt:"",decoding:"async",fetchpriority:"high"}),
