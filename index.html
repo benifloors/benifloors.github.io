@@ -161,6 +161,9 @@ html,body{overflow-x:hidden}
 .tiles.wk .tile::before{inset:6px}
 @media (min-width:700px){.tiles.wk .tile{aspect-ratio:16/8}.tiles.wk .tile.sm{aspect-ratio:1/.85}}
 .like{margin-top:4px;padding:4px 10px;font-size:12px}
+
+.gal h2.sec{grid-column:1/-1;margin:14px 0 0;padding-bottom:8px;border-bottom:1px solid var(--line);font-family:var(--display);font-size:19px;font-weight:700;color:var(--walnut)}
+.gal h2.sec:first-child{margin-top:0}
 </style>
 </head>
 <body>
@@ -247,7 +250,7 @@ function coverKind(n){
   if(/עץ/.test(s)) return "wood";
   return "works";
 }
-var BV="1797165383";
+var BV="1797165555";
 function coverSrc(n){ return ((state.covers&&state.covers[n.id])||"covers/cover-"+coverKind(n)+".jpg")+"?v="+BV; }
 var ICONS={
  laminate:'<path d="M4 8h16M4 12h16M4 16h16"/><path d="M9 8v4M15 12v4M7 16v2" opacity=".0"/><rect x="3" y="5" width="18" height="14" rx="2"/>',
@@ -333,10 +336,11 @@ function nodeView(node){
       h("div",{class:"hero"},h("h1",null,node.name),
         node.showPrice? h("div",{class:"price"},fmt(node.price)+" ₪ למ״ר"):null,
         h("p",{class:"lead"},vis.length?(vis.length===1?(inWorks(node)?"עבודה אחת":"דגם אחד"):vis.length+(inWorks(node)?" עבודות":" דגמים"))+" · לחיצה על תמונה מגדילה אותה":(inWorks(node)?"עבודות חדשות יעלו כאן בקרוב.":"הדגמים יתווספו בקרוב."))),
-      h("div",{class:"gal"+(inWorks(node)?" works":"")},vis.map(function(im,i){
+      h("div",{class:"gal"+(inWorks(node)?" works":"")},[].concat.apply([],vis.map(function(im,i){
         var img=h("img",{src:blob(im.id),alt:im.title||node.name,loading:"lazy",tabindex:"0",onclick:function(){lightbox(vis,i);},onkeydown:function(e){if(e.key==="Enter")lightbox(vis,i);}});
-        return h("figure",null,img,h("figcaption",null,im.title?h("b",null,im.title):null,im.desc?h("span",null,im.desc):null,inWorks(node)?null:likeLink(node,im)));
-      }))];
+        var fig=h("figure",null,img,h("figcaption",null,im.title?h("b",null,im.title):null,im.desc?h("span",null,im.desc):null,inWorks(node)?null:likeLink(node,im)));
+        return im.sec?[h("h2",{class:"sec"},im.sec),fig]:[fig];
+      })))];
   }
   return h("div",{class:"page-wrap"+(node?"":" home")},node?header():null,top,h("main",{class:"wrap page"},body),footer(),waFab());
 }
