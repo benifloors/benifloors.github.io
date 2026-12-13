@@ -164,6 +164,10 @@ html,body{overflow-x:hidden}
 
 .gal h2.sec{grid-column:1/-1;margin:14px 0 0;padding-bottom:8px;border-bottom:1px solid var(--line);font-family:var(--display);font-size:19px;font-weight:700;color:var(--walnut)}
 .gal h2.sec:first-child{margin-top:0}
+
+.terms{text-align:start;max-width:560px;margin:0 auto 22px;padding-bottom:18px;border-bottom:1px solid rgba(217,196,160,.25)}
+.terms h2{margin:0 0 8px;font-family:var(--display);font-weight:700;font-size:17px;color:#e7c58a}
+.terms ul{margin:0;padding-inline-start:18px;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.55;color:#cdb88f}
 </style>
 </head>
 <body>
@@ -250,7 +254,7 @@ function coverKind(n){
   if(/עץ/.test(s)) return "wood";
   return "works";
 }
-var BV="1797166044";
+var BV="1797166444";
 function coverSrc(n){ return ((state.covers&&state.covers[n.id])||"covers/cover-"+coverKind(n)+".jpg")+"?v="+BV; }
 var ICONS={
  laminate:'<path d="M4 8h16M4 12h16M4 16h16"/><path d="M9 8v4M15 12v4M7 16v2" opacity=".0"/><rect x="3" y="5" width="18" height="14" rx="2"/>',
@@ -290,6 +294,11 @@ function soc(kind,href,label){
 function footer(){
   var wa=waLink("היי, ראיתי את הקטלוג ואשמח לפרטים");
   return h("footer",{class:"ftr"},h("div",{class:"wrap ftr-in"},
+    h("section",{class:"terms","aria-label":"הבהרות ותנאי רכישה"},
+      h("h2",null,"הבהרות ותנאי רכישה"),
+      h("ul",null,
+        h("li",null,"התמונות באתר להמחשה בלבד. ייתכנו הבדלים בגוונים, בטקסטורה ובמראה המוצר בפועל עקב תנאי תאורה, צילום והגדרות המסך."),
+        h("li",null,"מכירת פרקטים מתבצעת כחלק מעסקת אספקה והתקנה בלבד. לא מתבצעת מכירת פרקטים ללא שירות התקנה."))),
     h("div",{class:"socs"},
       soc("instagram","https://www.instagram.com/beni_parquet","אינסטגרם"),
       soc("tiktok","https://www.tiktok.com/@beni.parquet","טיקטוק"),
